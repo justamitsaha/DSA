@@ -12,15 +12,18 @@ import leetcode.common.ListNode;
  * 2. Recursive Merging -> Space O(n + m) call stack
  *
  * Concepts:
- * - We create a dummy head node to simplify edge cases (avoids special-casing the real head).
+ * - We create a dummy head node to simplify edge cases (avoids special-casing
+ * the real head).
  * - A `curr` pointer compares list1.val and list2.val:
- *     - If list1.val <= list2.val: splice list1 node (curr.next = list1, list1 = list1.next).
- *     - Else: splice list2 node (curr.next = list2, list2 = list2.next).
- *     - Advance curr = curr.next.
- * - Once one list becomes null, append the entire remaining non-null list in O(1).
+ * - If list1.val <= list2.val: splice list1 node (curr.next = list1, list1 =
+ * list1.next).
+ * - Else: splice list2 node (curr.next = list2, list2 = list2.next).
+ * - Advance curr = curr.next.
+ * - Once one list becomes null, append the entire remaining non-null list in
+ * O(1).
  *
  * Complexity:
- * - Time Complexity:  O(n + m) where n and m are the lengths of the two lists.
+ * - Time Complexity: O(n + m) where n and m are the lengths of the two lists.
  * - Space Complexity: O(1) auxiliary space (splices existing nodes in-place).
  */
 public class LC0021_MergeTwoSortedLists {
@@ -28,7 +31,7 @@ public class LC0021_MergeTwoSortedLists {
     /**
      * Merges two sorted linked lists in-place using a dummy head.
      */
-    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+    public ListNode mergeTwoLists2(ListNode list1, ListNode list2) {
         ListNode dummy = new ListNode(0);
         ListNode curr = dummy;
 
@@ -47,6 +50,37 @@ public class LC0021_MergeTwoSortedLists {
         curr.next = (list1 != null) ? list1 : list2;
 
         return dummy.next;
+    }
+
+    /*preferred one did myself */
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode head = new ListNode();
+        ListNode current = head;
+
+        while (null != list1 && null != list2) {
+            if (list1.val < list2.val) {
+                current.next = list1;
+                list1 = list1.next;
+            } else {
+                current.next = list2;
+                list2 = list2.next;
+            }
+            current = current.next;
+        }
+
+        while (list1 != null) {
+            current.next = list1;
+            list1 = list1.next;
+            current = current.next;
+        }
+
+        while (list2 != null) {
+            current.next = list2;
+            list2 = list2.next;
+            current = current.next;
+        }
+
+        return head.next;
     }
 
     public static void main(String[] args) {

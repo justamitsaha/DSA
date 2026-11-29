@@ -69,4 +69,43 @@ public class LC0160_IntersectionOfTwoLinkedLists {
         System.out.println("Scenario 2 - No intersection: " + (noIntersection != null ? noIntersection.val : "null"));
         System.out.println("Expected: null");
     }
+
+    // came up with this solution myself
+    public ListNode getIntersectionNode2(ListNode headA, ListNode headB) {
+        int diff = getListlength(headB) - getListlength(headA);
+        if (diff > 0) {
+            for (int i = 0; i < diff; i++) {
+                headB = headB.next;
+            }
+        } else if (diff< 0) {
+            diff= diff*-1;
+            for (int i = 0; i < diff; i++) {
+                headA = headA.next;
+            }
+        }
+        ListNode result= null;
+        while (headA != null && headB != null) {
+            if (headA.equals(headB)) {
+                result = headA;
+                break;
+            } else{
+                headA= headA.next;
+                headB= headB.next;
+            }
+        }
+        return result;
+    }
+
+    private static int getListlength(ListNode node) {
+        if (null == node) {
+            return 0;
+        }
+
+        int count = 1;
+        while (null != node.next) {
+            count++;
+            node = node.next;
+        }
+        return count;
+    }
 }

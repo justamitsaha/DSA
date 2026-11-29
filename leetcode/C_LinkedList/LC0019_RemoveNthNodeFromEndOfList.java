@@ -30,15 +30,29 @@ public class LC0019_RemoveNthNodeFromEndOfList {
         ListNode slow = dummy;
 
         // Advance fast by n + 1 steps to establish the gap
-        for (int i = 0; i <= n; i++) {
-            fast = fast.next;
-        }
+        // for (int i = 0; i <= n; i++) {
+        //     fast = fast.next;
+        // }
 
         // Walk both until fast reaches null
-        while (fast != null) {
+        // while (fast != null) {
+        //     slow = slow.next;
+        //     fast = fast.next;
+        // }
+
+        //Can do this also instead of moving to n+ 1 steps checking for fast.next != null
+        //we can move fast n steps and check for fast.next is null.
+        for (int i = 0; i < n; i++) {
+            fast = fast.next;
+        }
+        
+        // Walk both until fast reaches null
+        while (fast.next != null) {
             slow = slow.next;
             fast = fast.next;
         }
+
+
 
         // Remove the target node
         slow.next = slow.next.next;

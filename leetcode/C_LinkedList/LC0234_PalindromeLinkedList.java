@@ -44,7 +44,7 @@ public class LC0234_PalindromeLinkedList {
         ListNode p2 = secondHalf;
         boolean palindrome = true;
 
-        while (p2 != null) {
+        while (p2 != null) { 
             if (p1.val != p2.val) {
                 palindrome = false;
                 break;

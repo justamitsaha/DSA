@@ -32,6 +32,8 @@ public class LC0141_LinkedListCycle {
         ListNode slow = head;
         ListNode fast = head;
 
+        //can put this check also 
+        //while (slow != null && fast != null && fast.next != null) {
         while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
