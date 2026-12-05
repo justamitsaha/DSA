@@ -27,34 +27,50 @@ public class LC0206_ReverseLinkedList {
 
     /**
      * Approach 1: Iterative Three-Pointer In-Place Reversal (Optimal).
+     * 
+     * Head              Result           Result After Shift
+     * ------------------------------------------------------
+     * 1 -> 2 -> 3 -> 4  null             1 -> null
+     * 2 -> 3 -> 4       1                2 -> 1
+     * 3 -> 4            2 -> 1           3 -> 2 -> 1
+     * 4                 3 -> 1           4 -> 3 -> 2 -> 1
+     * Step 1: Cache the next node (head.next) for the next iteration.
+     * Step 2: Reverse the direction of the current node (head.next = result).
+     * Step 3: Advance the result pointer to the current node (result = head).
+     * Step 4: Advance the head pointer to the cached next node (head = nextNode
      */
     public ListNode reverseList(ListNode head) {
-        ListNode prev = null;
-        ListNode curr = head;
+        ListNode result = null;
 
-        while (curr != null) {
-            ListNode next = curr.next; // Cache next node
-            curr.next = prev;          // Reverse direction
-            prev = curr;               // Advance prev
-            curr = next;               // Advance curr
+        while (head != null) {
+            ListNode nextNode = head.next; // Cache the node for the next iteration
+            head.next = result;          // Reverse direction
+            result = head;               // Advance prev
+            head = nextNode;             // Advance curr
         }
-
-        return prev;
+        return result;
     }
 
     /**
      * Approach 2: Recursive Reversal.
+     * Head              updfated head         Result
+     * ------------------------------------------------------
+     * 1 -> 2 -> 3 -> 4  1 -> 2                 4 -> 3 -> 2 -> 1
+     * 2 -> 3 -> 4       2 -> 3                 4 -> 3 -> 2
+     * 3 -> 4            3 -> 4                 4 -> 3
+     * 4                 
      */
     public ListNode reverseListRecursive(ListNode head) {
         if (head == null || head.next == null) {
             return head;
         }
-
-        ListNode newHead = reverseListRecursive(head.next);
+        //System.out.println("Head: " + head);
+        ListNode result = reverseListRecursive(head.next);
+        //System.out.println("Updated head: " + head);
         head.next.next = head; // Point the next node's next back to head
         head.next = null;      // Cut old forward pointer
 
-        return newHead;
+        return result;
     }
 
     public static void main(String[] args) {

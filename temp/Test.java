@@ -1,6 +1,5 @@
 package temp;
 
-
 public class Test {
 
     public static void main(String[] args) {
@@ -10,41 +9,32 @@ public class Test {
         ListNode l1 = ListNode.of(1, 2, 3, 4);
         System.out.println("Scenario 1 - Iterative:");
         System.out.println("  Original: " + l1);
-        System.out.println("  Reversed: " + solver.reverseListRecursive(l1));
+        System.out.println("  Reversed: " + solver.reverseList(l1));
         System.out.println("  Expected: [5 -> 4 -> 3 -> 2 -> 1]\n");
 
         // Scenario 2: Two-node list using recursive approach [1 -> 2]
         // ListNode l2 = ListNode.of(1, 2);
         // System.out.println("Scenario 2 - Recursive:");
-        // System.out.println("  Original: " + l2);
-        // System.out.println("  Reversed: " + solver.reverseListRecursive(l2));
-        // System.out.println("  Expected: [2 -> 1]\n");
+        // System.out.println(" Original: " + l2);
+        // System.out.println(" Reversed: " + solver.reverseListRecursive(l2));
+        // System.out.println(" Expected: [2 -> 1]\n");
 
         // // Scenario 3: Empty list
-        // System.out.println("Scenario 3 - Empty list: " + solver.reverseListRecursive(null) + " | Expected: null");
+        // System.out.println("Scenario 3 - Empty list: " +
+        // solver.reverseListRecursive(null) + " | Expected: null");
     }
 
-/*
-Using 3 pointers to reverse a linked list iteratively in-place.
-pointer1: head (current node)
-pointer2: head.next (next node)
-pointer3: head.next.next (next next node)
-
-Iteration    Head (Remaining)       Result (Reversed)
--------------------------------------------------------
-Initial      1 -> 2 -> 3 -> 4       null
-1            2 -> 3 -> 4            1
-2            3 -> 4                 2 -> 1
-3            4                     3 -> 2 -> 1
-4            null                  4 -> 3 -> 2 -> 1
-
-Final Result: 4 -> 3 -> 2 -> 1 -> null
-*/
-    public ListNode reverseListRecursive(ListNode head) {
-        ListNode result = null;
+    public ListNode reverseList(ListNode head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        System.out.println("Head: " + head);
+        ListNode result = reverseList(head.next);
+        System.out.println("Updated head: " + head);
+        head.next.next = head; // Point the next node's next back to head
+        head.next = null;      // Cut old forward pointer
 
         return result;
-
     }
 
     static class ListNode {
