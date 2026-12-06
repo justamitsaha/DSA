@@ -5,36 +5,59 @@ public class Test {
     public static void main(String[] args) {
         Test solver = new Test();
 
-        // Scenario 1: Standard 5-node list [1 -> 2 -> 3 -> 4 -> 5]
-        ListNode l1 = ListNode.of(1, 2, 3, 4);
-        System.out.println("Scenario 1 - Iterative:");
-        System.out.println("  Original: " + l1);
-        System.out.println("  Reversed: " + solver.reverseList(l1));
-        System.out.println("  Expected: [5 -> 4 -> 3 -> 2 -> 1]\n");
+        // Scenario 1: Standard removal from middle [1 -> 2 -> 3 -> 4 -> 5], n = 2 -> [1 -> 2 -> 3 -> 5]
+        ListNode l1 = ListNode.of(1, 2, 3, 4, 5);
+        System.out.println("Scenario 1: Original: " + l1);
+        System.out.println("  Remove 2nd from end: " + solver.removeNthFromEnd(l1, 2));
+        System.out.println("  Expected:           [1 -> 2 -> 3 -> 5]\n");
 
-        // Scenario 2: Two-node list using recursive approach [1 -> 2]
-        // ListNode l2 = ListNode.of(1, 2);
-        // System.out.println("Scenario 2 - Recursive:");
-        // System.out.println(" Original: " + l2);
-        // System.out.println(" Reversed: " + solver.reverseListRecursive(l2));
-        // System.out.println(" Expected: [2 -> 1]\n");
+        // Scenario 2: Single node list, n = 1 -> null
+        ListNode l2 = ListNode.of(1);
+        System.out.println("Scenario 2 - Single node: " + l2);
+        System.out.println("  Remove 1st from end:    " + solver.removeNthFromEnd(l2, 1));
+        System.out.println("  Expected:              null\n");
 
-        // // Scenario 3: Empty list
-        // System.out.println("Scenario 3 - Empty list: " +
-        // solver.reverseListRecursive(null) + " | Expected: null");
+        // Scenario 3: Remove the head node [1 -> 2], n = 2 -> [2]
+        ListNode l3 = ListNode.of(1, 2);
+        System.out.println("Scenario 3 - Remove Head: " + l3);
+        System.out.println("  Remove 2nd from end:    " + solver.removeNthFromEnd(l3, 2));
+        System.out.println("  Expected:              [2]");
     }
 
-    public ListNode reverseList(ListNode head) {
-        if (head == null || head.next == null) {
-            return head;
-        }
-        System.out.println("Head: " + head);
-        ListNode result = reverseList(head.next);
-        System.out.println("Updated head: " + head);
-        head.next.next = head; // Point the next node's next back to head
-        head.next = null;      // Cut old forward pointer
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode dummy = new ListNode(0, head);
+        ListNode fast = dummy;
+        ListNode slow = dummy;
 
-        return result;
+        // Advance fast by n + 1 steps to establish the gap
+        // for (int i = 0; i <= n; i++) {
+        //     fast = fast.next;
+        // }
+
+        // Walk both until fast reaches null
+        // while (fast != null) {
+        //     slow = slow.next;
+        //     fast = fast.next;
+        // }
+
+        //Can do this also instead of moving to n+ 1 steps checking for fast.next != null
+        //we can move fast n steps and check for fast.next is null.
+        for (int i = 0; i < n; i++) {
+            fast = fast.next;
+        }
+        
+        // Walk both until fast reaches null
+        while (fast.next != null) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+
+
+
+        // Remove the target node
+        slow.next = slow.next.next;
+
+        return dummy.next;
     }
 
     static class ListNode {

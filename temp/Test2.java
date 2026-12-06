@@ -2,14 +2,14 @@ package temp;
 
 public class Test2 {
     public static void main(String[] args) {
-        ListNode head = new ListNode();
-        ListNode l1 = head;
-        for (int i = 0; i < 5; i++) {
-            l1.next = new ListNode(i);
-            l1 = l1.next;
-        }
+            ListNode head = new ListNode();
+            ListNode l1 = head;
+            for (int i = 0; i < 5; i++) {
+                l1.next = new ListNode(i);
+                l1 = l1.next;
+            }
 
-        System.out.println(head.next);
+            System.out.println(head.next);
     }
 
     static class ListNode {

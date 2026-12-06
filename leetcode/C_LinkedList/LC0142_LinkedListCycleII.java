@@ -22,7 +22,7 @@ import leetcode.common.ListNode;
  *     2 * (L + d) = L + d + k * C
  *     L + d = k * C
  *     L = k * C - d = (k - 1) * C + (C - d)
- * - KEY INSIGHT: The distance from `head` to the cycle entrance (L) is EXACTLY equal to
+ * - KEY INSIGHT **IMPORTANT**: The distance from `head` to the cycle entrance (L) is EXACTLY equal to
  *   the distance from the `collision point` to the cycle entrance (C - d)!
  * - Therefore: Place one pointer at `head` and one at `collisionPoint`. Advance both by 1 step.
  *   They will meet precisely at the entry node of the cycle!
