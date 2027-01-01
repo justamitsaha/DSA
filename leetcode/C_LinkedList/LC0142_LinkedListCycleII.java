@@ -33,7 +33,43 @@ import leetcode.common.ListNode;
  */
 public class LC0142_LinkedListCycleII {
 
+ /*
+     * This solved by me. Submitted in LeetCode and passed all test cases.
+     * Much cleaner and easier to understand than the other solution.
+     */
     public ListNode detectCycle(ListNode head) {
+
+        ListNode slow = head;
+        ListNode fast = head;
+
+        boolean match = false;
+
+        while (null != fast && null != fast.next) {
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) {
+                match = true;
+                break;
+            }
+        }
+
+        if (!match)
+            return null;
+
+        while (true) {
+            if (head == slow) {
+                break;
+            } else {
+                head = head.next;
+                slow = slow.next;
+            }
+        }
+
+        return head;
+    }    
+
+    public ListNode detectCycle2(ListNode head) {
         if (head == null || head.next == null) {
             return null;
         }

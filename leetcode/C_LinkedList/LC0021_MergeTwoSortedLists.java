@@ -28,6 +28,39 @@ import leetcode.common.ListNode;
  */
 public class LC0021_MergeTwoSortedLists {
 
+    /*
+     * This solved by me. Submitted in LeetCode and passed all test cases.
+     */
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode result = new ListNode();
+        ListNode pivot = result;
+
+        while (null != list1 && null != list2) {
+            if (list1.val < list2.val) {
+                pivot.next = list1;
+                list1 = list1.next;
+            } else {
+                pivot.next = list2;
+                list2 = list2.next;
+            }
+            pivot = pivot.next;
+        }
+
+        while (null != list1) {
+            pivot.next = list1;
+            list1 = list1.next;
+            pivot = pivot.next;
+        }
+
+        while (null != list2) {
+            pivot.next = list2;
+            list2 = list2.next;
+            pivot = pivot.next;
+        }
+
+        return result.next;
+    }
+
     /**
      * Merges two sorted linked lists in-place using a dummy head.
      */
@@ -52,8 +85,8 @@ public class LC0021_MergeTwoSortedLists {
         return dummy.next;
     }
 
-    /*preferred one did myself */
-    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+    /* preferred one did myself */
+    public ListNode mergeTwoLists3(ListNode list1, ListNode list2) {
         ListNode head = new ListNode();
         ListNode current = head;
 

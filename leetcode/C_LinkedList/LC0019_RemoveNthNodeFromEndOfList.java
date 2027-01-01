@@ -24,7 +24,46 @@ import leetcode.common.ListNode;
  */
 public class LC0019_RemoveNthNodeFromEndOfList {
 
+     /*
+     * This solved by me. Submitted in LeetCode and passed all test cases.
+     *
+     * Two-Pointer One-Pass Sliding Gap (without Dummy Head Node)
+     * - Maintain two pointers: `fast` and `slow`, both starting at `head`.
+     * - Advance `fast` forward by n steps.
+     * - Now move both `fast` and `slow` forward one node at a time until `fast`
+     *   reaches null.
+     * - At that moment, `slow` is standing directly BEFORE the node that needs to
+     *   be deleted!
+     * - Delete the target node: `slow.next = slow.next.next`.
+     */
+
     public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode fast = head;
+        ListNode slow = head;
+
+        for (int i = 0; i < n; i++) {
+            fast = fast.next;
+        }
+
+        // Edge Case: If `fast` is null after the initial advancement, it means
+        // we need to remove the head node and our usual solution of `slow.next =
+        // slow.next.next` will not work.
+        // e.g. [1, 2], n = 2 or head = [1,2,3,4,5], n = 5
+        if (null == fast) {
+            head = head.next;
+            return head;
+        }
+
+        while (null != fast && null != fast.next) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+
+        slow.next = slow.next.next;
+        return head;
+    }
+
+    public ListNode removeNthFromEnd2(ListNode head, int n) {
         ListNode dummy = new ListNode(0, head);
         ListNode fast = dummy;
         ListNode slow = dummy;

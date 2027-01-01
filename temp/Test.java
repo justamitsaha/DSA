@@ -1,27 +1,16 @@
 package temp;
 
+import java.util.HashMap;
+
 public class Test {
 
     public static void main(String[] args) {
-        Test solver = new Test();
-
-        // Scenario 1: Standard removal from middle [1 -> 2 -> 3 -> 4 -> 5], n = 2 -> [1 -> 2 -> 3 -> 5]
-        ListNode l1 = ListNode.of(1, 2, 3, 4, 5);
-        System.out.println("Scenario 1: Original: " + l1);
-        System.out.println("  Remove 2nd from end: " + solver.removeNthFromEnd(l1, 2));
-        System.out.println("  Expected:           [1 -> 2 -> 3 -> 5]\n");
-
-        // Scenario 2: Single node list, n = 1 -> null
-        ListNode l2 = ListNode.of(1);
-        System.out.println("Scenario 2 - Single node: " + l2);
-        System.out.println("  Remove 1st from end:    " + solver.removeNthFromEnd(l2, 1));
-        System.out.println("  Expected:              null\n");
-
-        // Scenario 3: Remove the head node [1 -> 2], n = 2 -> [2]
-        ListNode l3 = ListNode.of(1, 2);
-        System.out.println("Scenario 3 - Remove Head: " + l3);
-        System.out.println("  Remove 2nd from end:    " + solver.removeNthFromEnd(l3, 2));
-        System.out.println("  Expected:              [2]");
+        System.out.println(11/2);
+        HashMap<String, String> map = new HashMap<>();
+        System.out.println(map.put("abc", "abc"));
+        System.out.println(map.put("abc", "abc"));
+        System.out.println(map.putIfAbsent("abe", "abe"));
+        System.out.println(map.putIfAbsent("abe", "abe"));
     }
 
     public ListNode removeNthFromEnd(ListNode head, int n) {

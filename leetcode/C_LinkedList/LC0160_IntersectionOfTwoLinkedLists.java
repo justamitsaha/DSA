@@ -72,39 +72,39 @@ public class LC0160_IntersectionOfTwoLinkedLists {
 
     // came up with this solution myself
     public ListNode getIntersectionNode2(ListNode headA, ListNode headB) {
-        int diff = getListlength(headB) - getListlength(headA);
-        if (diff > 0) {
-            for (int i = 0; i < diff; i++) {
-                headB = headB.next;
-            }
-        } else if (diff< 0) {
-            diff= diff*-1;
-            for (int i = 0; i < diff; i++) {
+        int i = getCount(headA);
+        int j = getCount(headB);
+
+        if (i > j) {
+            for (int k = 0; k < (i - j); k++)
                 headA = headA.next;
-            }
+
+        } else if (j > i) {
+            for (int k = 0; k < (j - i); k++)
+                headB = headB.next;
         }
-        ListNode result= null;
-        while (headA != null && headB != null) {
-            if (headA.equals(headB)) {
+
+        ListNode result = null;
+        while (null != headA && null != headB) {
+            if (headA == headB) {
                 result = headA;
                 break;
-            } else{
-                headA= headA.next;
-                headB= headB.next;
             }
+            headA = headA.next;
+            headB = headB.next;
         }
+
         return result;
     }
 
-    private static int getListlength(ListNode node) {
-        if (null == node) {
+    public int getCount(ListNode node) {
+        if (null == node)
             return 0;
-        }
 
         int count = 1;
-        while (null != node.next) {
-            count++;
+        while (node != null) {
             node = node.next;
+            count++;
         }
         return count;
     }
